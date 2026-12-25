@@ -264,3 +264,13 @@ uv run pytest -q --cov
 
 Use uv for every Python command. Never pip. On the Databricks workspace file system,
 run pytest with `PYTHONDONTWRITEBYTECODE=1` and `-p no:cacheprovider` (no `__pycache__`).
+
+## 8. Research & Multi-Agent Governance Patterns (Synced from ARTHA)
+Apply these six patterns to any multi-module ML, analytics, or research repository:
+
+1. **Strict Orchestrator-Only Delegation:** Separate the **Architect/Verifier** (plans, specs, ADRs, independent audits) from **Worker Agents** (scoped bulk implementation, tests, figures, docs on strictly non-overlapping owned files). Workers never self-certify; the verifier always runs independent gates before accepting output.
+2. **ISO-Aligned PDCA Loop + 5W1H + Self-Evolving Gates:** Run every cycle as **Plan → Do → Check → Act** with an explicit **5W1H matrix** (*Who, What, Why, When, Where, How*). On any audit failure or mismatch, log the root cause, convert the lesson into a persistent deterministic check (`tests/`, `scripts/check_*.py`, ADR, or rule), and re-enter Plan.
+3. **Medallion Masking Boundary:** Enforce **Bronze** (raw, immutable, restricted) → **Silver** (cleaned + pseudonymized, exclusive ML training input) → **Gold** (serving outputs + masked Q&A facts, exclusive read boundary for apps/assistants/demos). Centralize path keys in typed `common/{config,paths,data_service,schemas}.py`.
+4. **Domain-Nickname Modular Layout:** Organize `src/<pkg>/`, `scripts/`, `tests/`, and `docs/` by clear domain names (mirroring the same subfolders across code, scripts, tests, and docs) rather than opaque numbered IDs (`rq1`, `g1`, etc.).
+5. **Archive-Never-Delete Policy:** Move retired code, docs, superseded artifacts, and legacy templates into `archive/<tag>_YYYY-MM-DD/` rather than running destructive deletes, preserving full auditability.
+6. **Gitignored PI/Owner Directive Log (`tasks.md`):** Track every active directive, decision, and running/queued/done item in a local gitignored `tasks.md` (`[x]` done, `[~]` running, `[ ]` queued) so nothing drops across sessions.
